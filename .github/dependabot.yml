@@ -1,13 +1,59 @@
 version: 2
 updates:
+  # Maven dependencies (Playwright, Cucumber, Jackson, ExtentReports, SLF4J, plugins)
   - package-ecosystem: maven
     directory: "/"
     schedule:
       interval: daily
-      time: '05:00'
+      time: "05:00"
       timezone: Asia/Jakarta
     open-pull-requests-limit: 10
-  - package-ecosystem: "github-actions"
+    target-branch: main
+    labels:
+      - dependencies
+      - java
+    commit-message:
+      prefix: "chore(deps)"
+      include: scope
+    groups:
+      cucumber:
+        patterns:
+          - "io.cucumber:*"
+      jackson:
+        patterns:
+          - "tools.jackson*"
+          - "com.fasterxml.jackson*"
+      slf4j:
+        patterns:
+          - "org.slf4j:*"
+      extentreports:
+        patterns:
+          - "com.aventstack:*"
+      maven-plugins:
+        patterns:
+          - "org.apache.maven.plugins:*"
+    ignore:
+      # Keep Playwright updates as standalone PRs, but skip patch noise for plugins
+      - dependency-name: "org.apache.maven.plugins:*"
+        update-types:
+          - version-update:semver-patch
+
+  # GitHub Actions used in .github/workflows
+  - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 5
+    target-branch: main
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
