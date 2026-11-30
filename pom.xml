@@ -34,6 +34,12 @@
             <version>8.1.0</version>
             <scope>compile</scope>
         </dependency>
+        <!-- Cucumber 8.1+ needs a JSON library (Jackson) on the classpath to write reports -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>3.3.0</version>
+        </dependency>
         <!-- https://mvnrepository.com/artifact/com.aventstack/extentreports-cucumber4-adapter -->
         <dependency>
             <groupId>com.aventstack</groupId>

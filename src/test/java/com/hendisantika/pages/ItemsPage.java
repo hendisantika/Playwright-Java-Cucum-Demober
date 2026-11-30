@@ -3,6 +3,8 @@ package com.hendisantika.pages;
 import com.microsoft.playwright.Page;
 import org.junit.Assert;
 
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
 /**
  * Created by IntelliJ IDEA.
  * Project : Playwright-Java-Cucumber
@@ -29,6 +31,6 @@ public class ItemsPage extends BasePage {
     }
 
     public void loginSuccessful() {
-        Assert.assertTrue(page.isVisible("text=Products"));
+        assertThat(page.locator("[data-test=\"title\"]")).hasText("Products");
     }
 }

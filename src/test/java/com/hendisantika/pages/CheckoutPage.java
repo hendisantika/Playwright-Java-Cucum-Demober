@@ -1,7 +1,10 @@
 package com.hendisantika.pages;
 
 import com.microsoft.playwright.Page;
-import junit.framework.Assert;
+
+import java.util.regex.Pattern;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 /**
  * Created by IntelliJ IDEA.
@@ -33,6 +36,7 @@ public class CheckoutPage extends BasePage {
     }
 
     public void checkoutSuccessful() {
-        Assert.assertTrue(page.isVisible("text=THANK YOU FOR YOUR ORDER"));
+        assertThat(page.locator("[data-test=\"complete-header\"]"))
+                .hasText(Pattern.compile("thank you for your order", Pattern.CASE_INSENSITIVE));
     }
 }
